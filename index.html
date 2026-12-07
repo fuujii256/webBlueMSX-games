@@ -1,10 +1,12 @@
 <!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later
+     Copyright (C) 2026 fuujii256 - webBlueMSX+ https://github.com/fuujii256/WebBlueMSX-Plus -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>blueMSX+ Web — V9968対応MSXエミュレータ</title>
-<meta name="description" content="V9968対応のMSXエミュレータ blueMSX+ をブラウザで動かすWeb版。A V9968-capable MSX emulator in the browser.">
+<title>webBlueMSX+ Ver0.1β — V9968対応MSXエミュレータ</title>
+<meta name="description" content="V9968対応のMSXエミュレータ blueMSX+ をブラウザで動かす非公式のWeb版。An unofficial web build of the V9968-capable MSX emulator blueMSX+.">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -31,6 +33,7 @@
   }
   header .title { font-weight: 700; font-size: 1rem; white-space: nowrap; }
   header .title small { font-weight: 400; color: #999; margin-left: .5rem; font-size: .75rem; }
+  header .title .version { font-weight: 400; color: #bbb; margin-left: .4rem; font-size: .8rem; }
   header .spacer, footer .spacer { flex: 1; }
   #status {
     color: #aaa;
@@ -185,6 +188,8 @@
     font-size: .75rem;
   }
   footer a { color: #9db8d2; }
+  /* Filled in by tools/publish-game.ps1 on a game's own site. */
+  #gameTerms { flex-basis: 100%; color: #ccc; }
 
   @media (max-width: 640px) {
     header .title small { display: none; }
@@ -195,7 +200,7 @@
 <body>
 
 <header>
-  <div class="title">blueMSX+ Web<small>V9968対応MSXエミュレータ</small></div>
+  <div class="title">webBlueMSX+<span class="version">Ver0.1β</span><small>V9968対応MSXエミュレータ</small></div>
   <div class="spacer"></div>
   <div id="status">メディア未挿入 / No media</div>
   <button id="openButton" type="button">ファイルを開く<small lang="en">Open file</small></button>
@@ -213,7 +218,7 @@
 
   <div id="overlay">
     <div class="card">
-      <h1>blueMSX+ Web</h1>
+      <h1>webBlueMSX+ <small>Ver0.1β</small></h1>
       <p class="sub">V9968対応のMSXエミュレータをブラウザで</p>
       <p class="sub-en" lang="en">A V9968-capable MSX emulator running in your browser</p>
 
@@ -242,11 +247,14 @@
 </main>
 
 <footer>
-  <span>blueMSX+ は GNU General Public License (GPL) のもとで配布されるフリーソフトウェアです。</span>
+  <span id="gameTerms" hidden></span>
+  <span>webBlueMSX+ は blueMSX+ を改変した非公式版で、Hesoten 氏・blueMSX 開発チームとは関係ありません。GPL-2.0-or-later で配布しています。</span>
+  <a href="licenses/" target="_blank" rel="noopener">ライセンス</a>
+  <a href="https://github.com/fuujii256/WebBlueMSX-Plus" target="_blank" rel="noopener">ソースコード</a>
   <a href="https://github.com/Hesoten/blueMSX-plus" target="_blank" rel="noopener">blueMSX+ (Hesoten)</a>
-  <a href="https://github.com/fuujii256/webBlueMSX-games" target="_blank" rel="noopener">webBlueMSX-（本プロジェクト）</a>
   <span class="spacer"></span>
   <span>ゲームパッドはボタンを押して接続。十字キー／左スティックで移動、A・B で操作。</span>
+  <span>MSX は MSX Licensing Corporation の商標です。</span>
 </footer>
 
 <script>
